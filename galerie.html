@@ -1,0 +1,29 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>Galerie des figures</title><style>
+body{font-family:sans-serif;background:#FBFAF6;color:#17191C;margin:0 auto;max-width:1400px;padding:24px}
+nav a{margin-right:14px;color:#4A4F57}h2{border-bottom:3px solid #FFD911;padding-bottom:4px;margin-top:40px}
+figure{margin:18px 0}img{max-width:100%;border:1px solid #E2DED3;cursor:zoom-in}figcaption{color:#4A4F57;margin-top:6px}
+img:target,img.big{position:fixed;inset:0;margin:auto;max-height:96vh;z-index:9;background:#fff;cursor:zoom-out}
+</style></head><body><h1>Galerie des figures</h1><nav>
+<a href='#s0'>Données</a>
+<a href='#s1'>Loi du biais</a>
+<a href='#s2'>Résultats avant / après</a>
+<a href='#s3'>Biais et variance</a>
+<a href='#s4'>Confiance</a>
+</nav>
+<h2 id='s0'>Données</h2>
+<figure><img src='report/figures/camera.jpg' alt='Image de la caméra RGB dans la Zoé (10/12)' onclick="this.classList.toggle('big')"><figcaption><b>1.</b> Image de la caméra RGB dans la Zoé (10/12) — <code>report/figures/camera.jpg</code></figcaption></figure>
+<figure><img src='data/demo.gif' alt='Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test' onclick="this.classList.toggle('big')"><figcaption><b>2.</b> Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test — <code>data/demo.gif</code></figcaption></figure>
+<h2 id='s1'>Loi du biais</h2>
+<figure><img src='report/figures/loi_biais_azimut.png' alt='Loi du biais en azimut (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>3.</b> Loi du biais en azimut (calibration) — <code>report/figures/loi_biais_azimut.png</code></figcaption></figure>
+<figure><img src='report/figures/loi_biais_elevation.png' alt='Loi du biais en élévation (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>4.</b> Loi du biais en élévation (calibration) — <code>report/figures/loi_biais_elevation.png</code></figcaption></figure>
+<figure><img src='report/figures/biais_predit_test.png' alt='Biais prédit contre biais mesuré, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>5.</b> Biais prédit contre biais mesuré, sur le test — <code>report/figures/biais_predit_test.png</code></figcaption></figure>
+<h2 id='s2'>Résultats avant / après</h2>
+<figure><img src='report/figures/avant_apres_azimut.png' alt='Azimut sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>6.</b> Azimut sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_azimut.png</code></figcaption></figure>
+<figure><img src='report/figures/avant_apres_elevation.png' alt='Élévation sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>7.</b> Élévation sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_elevation.png</code></figcaption></figure>
+<h2 id='s3'>Biais et variance</h2>
+<figure><img src='report/figures/bv_complexite.png' alt='Biais et variance selon le modèle (k-fold par blocs)' onclick="this.classList.toggle('big')"><figcaption><b>8.</b> Biais et variance selon le modèle (k-fold par blocs) — <code>report/figures/bv_complexite.png</code></figcaption></figure>
+<figure><img src='report/figures/bv_optimum.png' alt='Optimum : balayage de l'échelle et du bruit du GP' onclick="this.classList.toggle('big')"><figcaption><b>9.</b> Optimum : balayage de l'échelle et du bruit du GP — <code>report/figures/bv_optimum.png</code></figcaption></figure>
+<figure><img src='report/figures/bv_apprentissage.png' alt='Biais et variance selon la quantité de données' onclick="this.classList.toggle('big')"><figcaption><b>10.</b> Biais et variance selon la quantité de données — <code>report/figures/bv_apprentissage.png</code></figcaption></figure>
+<h2 id='s4'>Confiance</h2>
+<figure><img src='report/figures/confiance.png' alt='Erreur selon la confiance, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>11.</b> Erreur selon la confiance, sur le test — <code>report/figures/confiance.png</code></figcaption></figure>
+</body></html>

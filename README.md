@@ -35,6 +35,7 @@ The report and slides are written in French (academic deliverable); this page is
 | **Final report (PDF)** | **[report/main.pdf](report/main.pdf)** | State of the art, sensors and frames, pipeline, bias correction, results, bias/variance study, in-car safeguards ([LaTeX sources](report/)) |
 | **Slide deck (PDF)** | **[presentation/exports/presentation.pdf](presentation/exports/presentation.pdf)** | 18 slides + Q&A annex for a 15-min defense ([animated Slidev sources](presentation/)) |
 | **Oral script (PDF)** | **[presentation/exports/presentation_script.pdf](presentation/exports/presentation_script.pdf)** | Click-synced script for 3 speakers, with slide thumbnails ([text only](presentation/exports/presentation_script_texte_seul.pdf)) |
+| **Figure gallery** | **[GALERIE.md](GALERIE.md)** | All figures in one page: bias law, before/after, bias/variance and optimum, confidence, demo GIF |
 | **Results (JSON)** | **[data/resultats.json](data/resultats.json)** | Single source of truth for every number in the report and slides |
 
 <div align="center">
@@ -139,6 +140,7 @@ pnpm dev            # interactive deck with click animations, presenter mode at 
 | `pnpm --dir presentation build` | Build the static deck |
 | `pnpm --dir presentation screenshot && pnpm --dir presentation qa` | Capture every slide (1920×1080), check overflow and fonts, rebuild `presentation.pdf` and the contact sheet |
 | `pnpm --dir presentation presentation-script` | Regenerate the oral script PDFs |
+| `python3 scripts/make_gallery.py` | Rebuild the figure gallery (`GALERIE.md`, `galerie.html`) |
 | `python3 scripts/check_consistency.py` | Check that the README, report and deck agree with `data/resultats.json` |
 
 The analysis code (rosbag extraction, gaze pipeline, Gaussian-process correction, bias/variance study) lives in a
