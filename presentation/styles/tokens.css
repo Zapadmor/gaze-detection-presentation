@@ -1,0 +1,36 @@
+:root {
+  /* Fond papier et encres ; accent jaune de la charte UTC */
+  --fond: #FBFAF6;
+  --surface: #F3F1EA;
+  --surface-haute: #ECE9DF;
+  --surface-code: #F3F1EA;
+
+  --encre: #17191C;
+  --encre-2: #4A4F57;
+  --encre-muette: #7A808A;
+
+  --filet: #E2DED3;
+  --filet-fort: #C9C4B6;
+
+  --utc: #FFD911;           /* jaune UTC */
+  --utc-fonce: #C9A600;
+  --utc-teinte: rgba(255, 217, 17, 0.18);
+
+  /* Séries, identiques aux figures du rapport */
+  --smarteye: #17191C;      /* référence */
+  --modele: #E24D8B;        /* processus gaussien retenu */
+  --brut: #EB6834;          /* L2CS seul */
+  --constant: #1BAF7A;      /* biais constant */
+  --loi: #2A78D6;           /* loi quadratique */
+  --biais: #2A78D6;
+  --variance: #E24D8B;
+  --ok: #1BAF7A;
+  --alerte: #D9480F;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --margin-x: 48px;
+  --margin-top: 34px;
+  --margin-bottom: 40px;
+}
