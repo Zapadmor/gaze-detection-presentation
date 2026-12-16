@@ -1,0 +1,105 @@
+\documentclass{report-UTC}
+\usepackage{booktabs,tabularx,array,needspace,placeins,microtype,caption,subcaption,colortbl}
+% Unités sans siunitx (non disponible partout) : \SI{valeur}{unité}, \si{unité}, \num{nombre}
+\newcommand{\degree}{\ensuremath{^\circ}}
+\newcommand{\num}[1]{#1}
+\newcommand{\si}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\SI}[2]{#1\,\si{#2}}
+\newcommand{\SIrange}[3]{#1 à #2\,\si{#3}}
+\usepackage{bm}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\DeclareCaptionLabelSeparator{tiret}{ - }
+\captionsetup{font=small,labelfont=bf,labelsep=tiret,skip=5pt}
+\AddToHook{cmd/section/before}{\Needspace{14\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\arrayrulecolor{grisUTC!70}
+\setlength{\extrarowheight}{2pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{figures/}}
+
+\newcommand{\g}{\mathbf{g}}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\redac}[1]{\par\noindent{\small\color{grisUTC}\textit{Rédaction : #1}}\par\smallskip}
+% Encadré de synthèse
+\newcommand{\aretenir}[1]{\par\smallskip\noindent\colorbox{jauneUTC!14}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{À retenir.} #1}}\par\smallskip}
+
+\input{generated/valeurs.tex}
+\setcounter{tocdepth}{1}
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{2pt}
+
+\UV{AI36 · A26}
+\HeadTitle{Regard du conducteur par caméra RGB bas coût}
+\title{Estimation bas coût du regard du conducteur\\par caméra RGB, recalibrée sur un oculomètre}
+\author{Loudiern \textsc{Tharon} · Maksen \textsc{Ghrous} · Yanis \textsc{Remmache}}
+\date{Décembre 2026}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent\includegraphics[height=1.6cm]{Graphismes-UTC/logos/UTC/logo_UTC.pdf}\hfill
+\begin{minipage}[b]{7cm}\raggedleft\color{grisUTC}\small AI36 · Semestre A26\\Génie Informatique\end{minipage}
+\vspace{4.2cm}
+
+{\color{jauneUTC}\rule{\linewidth}{1.2mm}}\par\vspace{8mm}
+{\fontsize{26}{31}\selectfont\bfseries Estimation bas coût du regard\\[2mm] du conducteur par caméra RGB\par}
+\vspace{6mm}
+{\Large\color{grisUTC} Correction du biais par processus gaussien, recalibrée\\ sur un oculomètre Smart Eye, dans une Renault Zoé\par}
+\vspace{8mm}
+{\color{jauneUTC}\rule{\linewidth}{0.4mm}}\par
+\vfill
+\noindent\begin{minipage}[t]{0.55\linewidth}
+{\small\color{grisUTC}Auteurs}\\[1mm]
+\textbf{Loudiern \textsc{Tharon}} -- acquisition\\
+\textbf{Maksen \textsc{Ghrous}} -- algorithme\\
+\textbf{Yanis \textsc{Remmache}} -- calibration
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\raggedleft
+{\small\color{grisUTC}Encadrant}\\[1mm]
+\textbf{Philippe \textsc{Bonnifait}}\\[6mm]
+{\small\color{grisUTC}Version}\\[1mm]
+Rapport final -- décembre 2026
+\end{minipage}
+\end{titlepage}
+
+\begin{myabstract}
+Résumé
+\end{myabstract}
+\noindent Un oculomètre infrarouge comme le Smart Eye mesure le regard au demi-degré près, mais coûte cher. Nous étudions
+ce qu'une simple caméra RGB, déjà présente dans l'habitacle d'une Renault Zoé, permet d'obtenir. Le regard est estimé
+par L2CS-Net, puis son erreur systématique est apprise, contre le Smart Eye pris comme vérité, par un processus gaussien
+qui utilise aussi la position de l'iris et la pose de la tête. Sur des images jamais vues, l'erreur angulaire moyenne
+passe de \vBrutMoy° à \textbf{\vGPMoyC°} (médiane \vGPMed°), et à \vCVMoy° en validation croisée par blocs de temps.
+Ce niveau est celui des méthodes calibrées de la littérature et suffit à savoir quelle zone de l'habitacle le
+conducteur regarde. Une étude biais/variance confirme que le réglage retenu est à l'optimum et montre que l'erreur
+restante est un biais que nos entrées n'expliquent pas, plutôt qu'un sur-apprentissage. Le rapport décrit enfin la
+chaîne d'acquisition ROS~2, le protocole de validation et les garde-fous nécessaires avant un usage réel en voiture.
+
+\vspace{4mm}
+\tableofcontents
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_etat_art}
+\input{sections/03_materiel}
+\input{sections/04_pipeline}
+\input{sections/05_correction}
+\input{sections/06_resultats}
+\input{sections/07_biais_variance}
+\input{sections/08_confiance_temps_reel}
+\input{sections/09_usage}
+\input{sections/10_conclusion}
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{bibliography/references}
+
+\clearpage
+\appendix
+\input{sections/11_annexes}
+
+\end{document}

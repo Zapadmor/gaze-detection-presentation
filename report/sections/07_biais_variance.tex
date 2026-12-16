@@ -1,0 +1,84 @@
+\section{Biais, variance et optimum}
+\label{sec:bv}
+
+\subsection{Méthode}
+Avec peu de données, la question centrale est de savoir si le modèle est trop simple (\emph{sous-apprentissage}) ou trop
+souple (\emph{sur-apprentissage}). Nous utilisons la décomposition classique~\cite{hastie} sur une validation croisée
+k-fold par blocs (5 plis de blocs de \SI{10}{s}, \SI{1}{s} de purge), répétée 5 fois avec des répartitions différentes.
+Chaque image $i$ reçoit ainsi 5 prédictions hors pli $p_{i,r}$, faites par des modèles entraînés sur des données
+différentes. Pour un biais réel $y_i$ :
+\begin{equation}
+\underbrace{\frac1R\sum_r (p_{i,r}-y_i)^2}_{\text{erreur de CV}}
+=\underbrace{(\bar p_i-y_i)^2}_{\text{biais}^2\ (+\ \text{bruit})}
++\underbrace{\frac1R\sum_r (p_{i,r}-\bar p_i)^2}_{\text{variance}} .
+\end{equation}
+Le bruit de mesure ne peut pas être séparé du biais sans mesures répétées : il est compté avec lui. Les répétitions
+partageant environ 80\,\% de leurs données, la variance est un peu sous-estimée.
+
+\subsection{Comparaison des modèles}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Ycccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{Azimut (deg²)} & \multicolumn{4}{c}{Élévation (deg²)}\\
+Modèle & entr. & CV & biais² & var. & entr. & CV & biais² & var.\\
+\midrule
+\TableauBV
+\bottomrule
+\end{tabularx}
+\caption{Erreur quadratique d'entraînement, de validation croisée et sa décomposition, du plus simple au plus souple.
+Ligne surlignée : modèle retenu.}
+\label{tab:bv}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bv_complexite.png}
+\caption{Biais et variance selon le modèle, azimut et élévation séparés.}
+\label{fig:bvcomp}
+\end{figure}
+
+\begin{itemize}
+  \item Les modèles simples (biais constant, linéaire) ont une erreur d'entraînement haute et proche de l'erreur de CV :
+  c'est du \textbf{sous-apprentissage}, dominé par le biais.
+  \item La loi quadratique \textbf{sur-apprend} : sa variance devient du même ordre que son biais, car un polynôme
+  extrapole mal hors des zones vues.
+  \item Le GP retenu a la plus petite erreur de CV sur les deux axes, avec une variance faible.
+\end{itemize}
+
+\subsection{Recherche de l'optimum}
+Les deux réglages du GP sont balayés finement : l'échelle de longueur $\ell$ (souplesse), puis le bruit $\sigma_n^2$
+(régularisation) à l'échelle optimale (figure~\ref{fig:optimum}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bv_optimum.png}
+\caption{Balayage de l'échelle (haut) et du bruit (bas). Trait plein : minimum de l'erreur de CV ; pointillé : modèle le
+plus simple à moins d'un écart-type de ce minimum. À gauche, sous-apprentissage ; à droite, sur-apprentissage.}
+\label{fig:optimum}
+\end{figure}
+
+\begin{itemize}
+  \item L'optimum de l'échelle est $\ell=\vOptEchAz$ en azimut et $\ell=\vOptEchEl$ en élévation : c'est le réglage retenu.
+  \item Le bruit optimal ($\vOptBruitAz$) ne fait pas mieux que $\vBruit$ à l'écart-type près : on ne change rien.
+  \item \textbf{Sous-apprentissage} ($\ell\geq3$) : l'erreur d'entraînement est haute, le biais domine.
+  \item \textbf{Sur-apprentissage} : avec un bruit trop faible, la variance monte (le modèle apprend le bruit) ; avec une
+  échelle trop petite, le modèle retombe vers la moyenne loin des exemples, ce qui fait monter le biais².
+  \item Le minimum est \textbf{plat} ($\ell$ entre 0,75 et 1,5) : le modèle est peu sensible au réglage exact.
+\end{itemize}
+
+\subsection{Quantité de données}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bv_apprentissage.png}
+\caption{Biais et variance du modèle retenu selon la part des blocs d'entraînement utilisée.}
+\label{fig:lc}
+\end{figure}
+Plus de données réduit surtout la \textbf{variance} ; le biais² baisse peu (figure~\ref{fig:lc}). Pour le modèle
+retenu, presque toute l'erreur restante est du biais : des modèles entraînés sur des données différentes se trompent
+de la même façon. Ce n'est donc pas un sur-apprentissage classique, mais une partie de l'erreur que nos entrées actuelles
+n'expliquent pas. Ajouter des données de la même session aidera un peu ; pour progresser nettement, il faut de
+\textbf{nouvelles entrées} (position 3D de la tête, distance à la caméra) ou \textbf{d'autres sessions et sujets}.
+
+\aretenir{Le GP retenu ($\ell=\vEchelle$, bruit $\vBruit$) est à l'optimum biais/variance. L'erreur restante est un biais
+non expliqué par les entrées, pas un sur-apprentissage.}

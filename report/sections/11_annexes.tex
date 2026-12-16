@@ -1,0 +1,34 @@
+\section{Protocole d'acquisition}
+\label{ann:protocole}
+\begin{enumerate}
+  \item Vérifier les topics et leurs fréquences : environ \SI{60}{Hz} pour le Smart Eye, \SI{30}{Hz} pour la caméra.
+  \item Vérifier \texttt{/drivercam/camera\_info} (intrinsèques non nulles) et la transformation \texttt{base}$\to$\texttt{drivercam}.
+  \item Calibrer le Smart Eye sur le sujet, enregistrer un rosbag d'essai de \SI{10}{s} et le relire.
+  \item \textbf{Calibration} : regards dirigés vers toutes les zones de l'habitacle, une fois en tournant la tête, une
+  fois avec les yeux seuls.
+  \item Sortir du véhicule, se réinstaller.
+  \item \textbf{Test} : 2 à 3 minutes de regard libre, utilisé une seule fois.
+  \item Copier les données sur deux supports et calculer leurs sommes de contrôle.
+\end{enumerate}
+Les participants signent un consentement ; les images restent sur des supports de l'équipe, et seules des images du
+sujet consentant sont publiées.
+
+\section{Reproduire les résultats}
+\begin{itemize}
+  \item Code : dépôt \texttt{gaze-detection} (extraction du rosbag, regard, iris, correction du biais, analyse biais/variance, démo).
+  \item Chiffres : \texttt{data/resultats.json}, exporté par \texttt{scripts/export\_results.py} ; ce rapport et les slides
+  ne contiennent aucun chiffre écrit en dur.
+  \item Rapport : \texttt{python3 report/figures/generate.py}, puis \texttt{make -C report}.
+\end{itemize}
+
+\section{Glossaire}
+\begin{description}[leftmargin=3.2cm,style=sameline]
+  \item[Azimut, élévation] angles horizontal et vertical du regard dans le repère du véhicule.
+  \item[Biais] écart systématique entre la caméra RGB et le Smart Eye.
+  \item[Processus gaussien] modèle de régression non paramétrique qui prédit une valeur et son incertitude.
+  \item[Validation par blocs] validation croisée où l'on découpe le temps en blocs, pour que des images voisines ne
+  soient pas des deux côtés.
+  \item[Fixation, saccade] regard immobile, mouvement rapide de l'œil entre deux fixations.
+  \item[EAR] \emph{Eye Aspect Ratio}, ouverture des paupières calculée sur six points de l'œil.
+  \item[SOTIF] sécurité de la fonctionnalité attendue (ISO~21448) : limites de performance d'un système sans panne.
+\end{description}

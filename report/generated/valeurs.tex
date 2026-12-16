@@ -1,0 +1,83 @@
+% Fichier généré par report/figures/generate.py depuis data/resultats.json : ne pas modifier.
+\newcommand{\vDelaiMs}{35}
+\newcommand{\vNCalib}{2\,676}
+\newcommand{\vNTest}{1\,326}
+\newcommand{\vTCalib}{163}
+\newcommand{\vTTestA}{165}
+\newcommand{\vTTestB}{210}
+\newcommand{\vDuree}{210}
+\newcommand{\vBrutMoy}{14{,}5}
+\newcommand{\vBrutMed}{14{,}2}
+\newcommand{\vConstMoy}{8{,}3}
+\newcommand{\vLoiMoy}{7{,}0}
+\newcommand{\vGPMoy}{4{,}89}
+\newcommand{\vGPMoyC}{4{,}9}
+\newcommand{\vGPMed}{4{,}3}
+\newcommand{\vGPICa}{4{,}1}
+\newcommand{\vGPICb}{5{,}8}
+\newcommand{\vGPPnf}{9{,}3}
+\newcommand{\vGPAzMed}{2{,}7}
+\newcommand{\vGPElMed}{2{,}4}
+\newcommand{\vBrutAzMed}{3{,}8}
+\newcommand{\vBrutElMed}{12{,}0}
+\newcommand{\vCVMoy}{4{,}15}
+\newcommand{\vCVMed}{3{,}2}
+\newcommand{\vCVBrutMoy}{15{,}6}
+\newcommand{\vCVAzMed}{1{,}9}
+\newcommand{\vCVElMed}{1{,}8}
+\newcommand{\vEchelle}{1}
+\newcommand{\vBruit}{0{,}3}
+\newcommand{\vOptEchAz}{1}
+\newcommand{\vOptEchEl}{1}
+\newcommand{\vOptBruitAz}{0{,}6}
+\newcommand{\vOptBruitEl}{0{,}6}
+\newcommand{\vAUCInex}{0{,}98}
+\newcommand{\vAUCHeur}{0{,}76}
+\newcommand{\vAUCFines}{0{,}42}
+\newcommand{\vFPS}{9{,}8}
+\newcommand{\vCorrMs}{5{,}2}
+\newcommand{\vLdeuxMs}{85}
+\newcommand{\vFuite}{2{,}7}
+\newcommand{\vAncienMoy}{5{,}75}
+\newcommand{\vGain}{0{,}86}
+\newcommand{\vGainICa}{0{,}19}
+\newcommand{\vGainICb}{1{,}53}
+\newcommand{\vTransA}{19{,}7}
+\newcommand{\vTransB}{25{,}9}
+\newcommand{\vCorrMed}{15{,}6}
+\newcommand{\vCorrPnn}{42{,}1}
+\newcommand{\vAblNone}{5{,}2}
+\newcommand{\vAblTete}{5{,}0}
+\newcommand{\vAblTend}{4{,}9}
+\newcommand{\vAblDeux}{4{,}3}
+\newcommand{\vLCa}{4{,}53}
+\newcommand{\vLCb}{3{,}94}
+\newcommand{\vLCc}{3{,}49}
+\newcommand{\vLCd}{3{,}15}
+\newcommand{\TableauTest}{
+L2CS seul & 3{,}8 & 12{,}0 & 14{,}2 & 14{,}5 (11{,}6--16{,}9) & 24{,}0\\
++ biais constant & 4{,}1 & 5{,}4 & 7{,}8 & 8{,}3 (7{,}6--9{,}1) & 14{,}4\\
++ loi quadratique & 4{,}5 & 3{,}4 & 6{,}2 & 7{,}0 (6{,}4--7{,}5) & 12{,}3\\
+\textbf{+ iris + tête, processus gaussien} & \textbf{2{,}7} & \textbf{2{,}4} & \textbf{4{,}3} & \textbf{4{,}9 (4{,}1--5{,}8)} & \textbf{9{,}3}\\
+}
+\newcommand{\TableauBV}{
+biais constant & 52{,}3 & 61{,}0 & 60{,}8 & 0{,}2 & 34{,}1 & 42{,}1 & 41{,}9 & 0{,}1\\
+linéaire & 15{,}2 & 30{,}9 & 30{,}0 & 0{,}9 & 8{,}2 & 14{,}9 & 14{,}5 & 0{,}4\\
+quadratique & 7{,}7 & 74{,}7 & 38{,}4 & 36{,}3 & 4{,}6 & 68{,}9 & 42{,}5 & 26{,}5\\
+GP échelle 3 & 4{,}5 & 24{,}9 & 23{,}6 & 1{,}3 & 3{,}2 & 14{,}6 & 13{,}8 & 0{,}9\\
+\rowcolor{jauneUTC!18}GP échelle 1 & 1{,}6 & 21{,}2 & 20{,}0 & 1{,}2 & 0{,}9 & 10{,}5 & 9{,}8 & 0{,}7\\
+GP échelle 0,3 & 0{,}8 & 25{,}8 & 24{,}8 & 1{,}0 & 0{,}4 & 12{,}2 & 11{,}8 & 0{,}5\\
+}
+\newcommand{\TableauCouverture}{
+$\leq$ 1° & 211 & 4{,}2\\
+1-2° & 391 & 4{,}5\\
+2-4° & 454 & 4{,}8\\
+4-8° & 265 & 6{,}2\\
+}
+\newcommand{\TableauLitterature}{
+Smart Eye Pro & 0{,}50 & constructeur, conditions idéales ($\approx$ 5° sans calibration)\\
+FAZE (ICCV 2019) & 3{,}42 & MPIIGaze, 3 images de calibration\\
+L2CS-Net (2022) & 3{,}92 & MPIIGaze, écran d'ordinateur\\
+IVGaze / GazeDPTR (CVPR 2024) & 6{,}71 & en voiture, sans calibration\\
+L2CS-Net (2022) & 10{,}41 & Gaze360, 360°\\
+}

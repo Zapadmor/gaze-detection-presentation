@@ -1,0 +1,56 @@
+\section{Chaîne matérielle et repères}
+\label{sec:materiel}
+\redac{Loudiern \textsc{Tharon}}
+
+\subsection{Banc d'essai}
+Les mesures sont faites dans la Renault Zoé de la plateforme, à l'arrêt. Deux capteurs regardent le conducteur
+(figure~\ref{fig:camera}) :
+\begin{itemize}
+  \item un \textbf{Smart Eye}, oculomètre infrarouge calibré sur le sujet, publié sur les topics ROS~2
+  \texttt{/sep/estimated\_gaze\_*} (direction, origine, qualité) à environ \SI{59}{Hz} ;
+  \item une \textbf{caméra RGB} bas coût, \num{800}$\times$\num{600}, environ \SI{30}{Hz}, publiée sur le topic
+  \nolinkurl{/drivercam/image_color/compressed}.
+\end{itemize}
+Tout est enregistré dans un rosbag2~\cite{ros2} sur le PC du véhicule : une seule horloge, un rejeu natif.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{camera.jpg}
+\caption{Image de la caméra RGB pendant l'enregistrement du 10/12 : faible lumière, visage d'environ 250 pixels de large.}
+\label{fig:camera}
+\end{figure}
+
+\subsection{Repères}
+Toutes les directions sont exprimées dans le repère \texttt{base} du véhicule : $x$ vers l'avant, $y$ vers la gauche, $z$
+vers le haut. Pour une direction unitaire $\g$ :
+\begin{equation}
+\theta=\operatorname{atan2}(g_y,g_x),\qquad \varphi=\arcsin(g_z),
+\end{equation}
+$\theta>0$ correspondant à un regard vers la \emph{gauche} du conducteur et $\varphi>0$ vers le haut.
+
+La caméra regarde vers l'arrière, vers le conducteur. Son repère optique se déduit de son repère \texttt{drivercam\_link}
+par $z_{\text{opt}}=-x_{\text{link}}$, $x_{\text{opt}}=y_{\text{link}}$, $y_{\text{opt}}=-z_{\text{link}}$.
+La pose de \texttt{drivercam\_link} dans \texttt{base} et les intrinsèques ont été fournies par la plateforme le 9/12 :
+\begin{equation}
+t=\begin{pmatrix}2{,}002\\0{,}332\\0{,}856\end{pmatrix}\si{m},\qquad
+K=\begin{pmatrix}1059{,}1&0&389{,}3\\0&1061{,}2&283{,}3\\0&0&1\end{pmatrix},
+\end{equation}
+avec une orientation (roulis, tangage, lacet) de $(1{,}08^\circ,\ 8{,}67^\circ,\ 1{,}07^\circ)$ : la caméra est légèrement
+inclinée vers le bas.
+Les enregistrements antérieurs ne contenant ni \texttt{camera\_info} ni la transformation, un outil
+(\texttt{rosbag\_inject}) les injecte dans une copie du rosbag. Le Smart Eye publie dans son repère \texttt{sep},
+ramené dans \texttt{base} par \texttt{/tf\_static}.
+
+\subsection{Synchronisation}
+Les deux flux sont horodatés par la même horloge ROS, mais un décalage $\delta$ subsiste (exposition, transfert,
+traitement). La référence, deux fois plus rapide, est interpolée aux instants des images, et $\delta$ est estimé sur la
+calibration en maximisant l'intercorrélation des azimuts : $\hat\delta=-\vDelaiMs$~ms. Une erreur de synchronisation
+$\Delta\delta$ crée une erreur angulaire $\omega\,\Delta\delta$ ; pendant une saccade ($\omega$ de plusieurs centaines de
+degrés par seconde), \SI{10}{ms} suffisent à créer plusieurs degrés d'erreur. Les modèles ne sont donc ajustés que sur
+les \textbf{fixations} ($\omega<30^\circ/\mathrm{s}$) de bonne qualité (qualité Smart Eye $\geq 0{,}5$).
+
+\subsection{Enregistrement du 10/12}
+Après une recalibration complète du Smart Eye et un meilleur éclairage, l'enregistrement du 10/12 dure \vDuree~s : les
+deux premières minutes sont dédiées à la calibration (regards dirigés vers les zones de l'habitacle), la suite est libre. La période 0--\vTCalib~s sert à
+l'ajustement (\vNCalib{} images retenues), la période \vTTestA--\vTTestB~s au test (\vNTest{} images), avec une marge de
+deux secondes entre les deux.

@@ -1,0 +1,34 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Contexte}
+Le projet s'inscrit dans l'étude de cas SY27/AI36 sur la conduite autonome supervisée : dans une zone de restriction
+temporaire, le véhicule doit s'assurer que le superviseur \emph{regarde la route}, sinon il s'arrête. Les systèmes
+industriels de surveillance du conducteur (\emph{Driver Monitoring Systems}) reposent sur des oculomètres infrarouges dédiés
+et coûteux. La Renault Zoé de la plateforme en possède un, un Smart Eye, à côté d'une caméra RGB bas coût de qualité
+nettement inférieure. La question du projet est simple : \textbf{que peut-on obtenir de cette seule caméra RGB}, et avec quelle
+confiance ?
+
+\subsection{Objectifs}
+\begin{enumerate}
+  \item Estimer le regard (azimut $\theta$, élévation $\varphi$) à partir de la caméra RGB, avec un indice de confiance par image.
+  \item Mesurer l'écart entre la caméra et le Smart Eye, pris comme \textbf{vérité absolue}, puis l'apprendre et le corriger.
+  \item Montrer la baisse de l'erreur sur des images \emph{qui n'ont pas servi} à la correction.
+  \item Démontrer le système en temps réel, en rejeu d'un enregistrement, le 15 janvier 2027.
+\end{enumerate}
+
+\subsection{Difficultés}
+\begin{itemize}
+  \item \textbf{Image pauvre} : \num{800}$\times$\num{600} pixels, les yeux ne font que quelques dizaines de pixels, faible lumière.
+  \item \textbf{Pose de tête} : le conducteur tourne fortement la tête vers les rétroviseurs.
+  \item \textbf{Deux capteurs, deux horloges, deux repères} : \SI{60}{Hz} contre \SI{30}{Hz}, repère du Smart Eye contre repère optique de la caméra.
+  \item \textbf{Peu de données} : une session de \vDuree~s et un seul sujet à ce stade, ce qui rend le sur-apprentissage et
+  les fuites de validation faciles.
+\end{itemize}
+
+\subsection{Organisation du rapport et de l'équipe}
+La section~\ref{sec:etat} situe le travail dans la littérature. Les sections~\ref{sec:materiel} et~\ref{sec:pipeline} décrivent
+la chaîne matérielle et logicielle. Les sections~\ref{sec:correction} à~\ref{sec:bv} présentent la correction du biais,
+ses résultats et l'analyse biais/variance. La section~\ref{sec:confiance} traite de la confiance et du temps réel, la
+section~\ref{sec:usage} de l'usage en voiture. Le travail est réparti en trois blocs : \textbf{acquisition} (Loudiern
+\textsc{Tharon}), \textbf{algorithme} (Maksen \textsc{Ghrous}) et \textbf{calibration} (Yanis \textsc{Remmache}).

@@ -1,0 +1,30 @@
+\section{Confiance et temps réel}
+\label{sec:confiance}
+
+\subsection{Indice de confiance}
+Une première confiance heuristique combinait le score de détection, la pose de tête, l'ouverture des yeux (EAR),
+l'entropie de la sortie L2CS et la stabilité récente. Elle est remplacée par une \textbf{confiance apprise} : une
+régression logistique qui donne la probabilité qu'une image soit exploitable (mesurée par le Smart Eye et corrigée à
+moins de \SI{5}{\degree}). Elle utilise trois entrées :
+\begin{itemize}
+  \item le \textbf{désaccord} entre deux estimations séparées du regard, l'une par l'iris et la tête, l'autre par L2CS et la tête ;
+  \item l'\textbf{écart-type du GP}, c'est-à-dire la distance au domaine de calibration ;
+  \item l'\textbf{instabilité} récente du regard.
+\end{itemize}
+Elle est apprise sur la calibration, hors bloc (blocs de \SI{6}{s}), donc sur des images non vues par la correction.
+Yeux fermés (EAR $<0{,}12$) : confiance nulle.
+
+\paragraph{Résultat.} La confiance apprise détecte bien les images \textbf{inexploitables} (AUC \vAUCInex{} hors bloc,
+contre \vAUCHeur{} pour l'heuristique). Elle ne sait pas, en revanche, classer les petites erreurs entre elles (AUC
+\vAUCFines{} sur le test). Elle sert donc à \emph{rejeter} des images, pas à pondérer finement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{confiance.png}
+\caption{Erreur moyenne sur le test en gardant les images de la plus sûre à la moins sûre, pour les deux confiances.}
+\end{figure}
+
+\subsection{Temps réel}
+La démonstration rejoue le rosbag à sa cadence d'origine et traite les images au fil de l'eau sur un processeur de
+portable, sans GPU : \textbf{\vFPS{} images par seconde}, la correction elle-même ne coûtant que \vCorrMs~ms par image.
+Le goulot est L2CS-Net (environ \vLdeuxMs~ms par image). L'export ONNX du réseau est en cours pour augmenter la cadence.

@@ -1,0 +1,47 @@
+\section{Chaîne de traitement}
+\label{sec:pipeline}
+\redac{Maksen \textsc{Ghrous}}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=grisUTC,rounded corners=2pt,align=center,minimum height=10mm,font=\footnotesize,fill=white,inner sep=3pt},
+  hl/.style={box,draw=jauneUTC,line width=0.9pt,fill=jauneUTC!10},
+  ref/.style={box,dashed},
+  arr/.style={-{Stealth[length=2mm]},thick,color=grisUTC}]
+\node[box] (cam) {Caméra RGB\\\SI{30}{Hz}};
+\node[box,right=4mm of cam] (face) {MediaPipe\\visage, 478 points,\\pose de tête};
+\node[box,right=4mm of face] (l2cs) {L2CS-Net\\$(\hat\theta,\hat\varphi)$\\dans \texttt{base}};
+\node[box,below=5mm of l2cs] (iris) {Iris dans l'œil\\$(h,v,\text{ouverture})$};
+\node[hl,right=4mm of l2cs] (gp) {Correction\\du biais\\(processus gaussien)};
+\node[box,below=5mm of gp] (conf) {Confiance $c$};
+\node[box,right=4mm of gp] (out) {Regard corrigé\\+ confiance};
+\node[ref,above=6mm of l2cs] (se) {Smart Eye \SI{60}{Hz}\\(vérité, calibration seulement)};
+\draw[arr] (cam)--(face); \draw[arr] (face)--(l2cs); \draw[arr] (face.south) |- (iris.west);
+\draw[arr] (l2cs)--(gp); \draw[arr] (iris)--(gp); \draw[arr] (gp)--(out); \draw[arr] (gp)--(conf); \draw[arr] (conf) -| (out);
+\draw[arr,dashed] (se) -| (gp);
+\end{tikzpicture}
+\caption{Chaîne de traitement. En pointillés : le Smart Eye ne sert qu'à apprendre la correction et à l'évaluer.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Visage et pose de tête}
+MediaPipe Face Landmarker~\cite{mediapipe} fournit la boîte du visage et 478 points 3D. La pose de tête (lacet, tangage,
+roulis) est obtenue par \texttt{solvePnP} entre six points du visage et un modèle 3D moyen.
+
+\subsection{Regard L2CS-Net}
+Le visage recadré est passé à L2CS-Net (ResNet-50, poids Gaze360, entrée \num{448}$\times$\num{448}). L'angle est
+l'espérance de la distribution sur les 90 intervalles. La direction obtenue dans le repère de la caméra est ramenée dans
+\texttt{base} par la pose de la caméra (section~\ref{sec:materiel}). Le signe de l'azimut a été validé contre le Smart Eye
+le 3/12.
+
+\subsection{Position de l'iris}
+Pour chaque œil, l'iris est repéré par rapport aux coins de l'œil, en unités de largeur d'œil : décalage le long de
+l'axe des coins ($h$), décalage perpendiculaire ($v$) et ouverture des paupières. Ces mesures ne dépendent ni de la
+taille du visage ni du roulis de la tête ; on fait la moyenne des deux yeux. Elles apportent une information
+\emph{géométrique} indépendante de L2CS.
+
+\subsection{Logiciel}
+Le code (Python, modules typés lancés par \texttt{python -m src.<module>}) est dans le dépôt \texttt{gaze-detection} :
+extraction et injection des rosbags, détection, regard, iris, régression du biais, démonstration en rejeu et figures.
+Les bibliothèques tierces ne sont jamais modifiées : elles sont appelées par des adaptateurs.

@@ -1,0 +1,26 @@
+\section{Limites, suite et conclusion}
+\label{sec:conclusion}
+
+\subsection{Limites}
+\begin{itemize}
+  \item \textbf{Un seul sujet, une seule session, véhicule à l'arrêt.} Le transfert entre sessions n'est pas acquis.
+  \item \textbf{Le test a été consulté} pendant la mise au point : il doit être confirmé sur un nouvel enregistrement.
+  \item \textbf{La confiance} ne classe pas les petites erreurs.
+  \item \textbf{La cadence} (\vFPS{} images/s) est juste suffisante pour une décision par zone.
+\end{itemize}
+
+\subsection{Suite}
+\begin{itemize}
+  \item \textbf{Nouvelle campagne (17/12)} : calibration plus longue et mieux couverte, regards avec et sans rotation de
+  la tête, test après être sorti puis remonté dans le véhicule, second sujet. Le protocole d'évaluation est figé avant
+  de voir les données.
+  \item \textbf{Généralisation} : modèle d'une session évalué sur une autre ; nouvelles entrées (position 3D de la tête).
+  \item \textbf{Démonstration du 15 janvier 2027} : rejeu temps réel avec les états de sortie et les premiers garde-fous.
+\end{itemize}
+
+\subsection{Conclusion}
+Une caméra RGB bas coût, recalibrée sur un oculomètre, atteint une erreur moyenne de \vGPMoyC° sur des images jamais vues
+(\vCVMoy° en validation croisée), au niveau des méthodes calibrées de la littérature et suffisante pour savoir quelle zone
+le conducteur regarde. La clé n'est pas un réseau plus gros, mais une correction du biais qui utilise l'iris et la pose
+de tête, une validation qui ne triche pas et une analyse biais/variance qui dit où chercher la suite : de nouvelles
+entrées et d'autres sessions plutôt que plus de données identiques.

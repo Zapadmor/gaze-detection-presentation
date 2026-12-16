@@ -1,0 +1,78 @@
+\section{Résultats}
+\label{sec:resultats}
+
+\subsection{Précision sur le test}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Ycccc>{\centering\arraybackslash}p{1.1cm}}
+\toprule
+ & \multicolumn{3}{c}{Médianes (°)} & Moyenne (°) & \\
+\cmidrule(lr){2-4}
+Méthode & Azimut & Élévation & Angulaire & (IC 95\,\%) & p90 (°)\\
+\midrule
+\TableauTest
+\bottomrule
+\end{tabularx}
+\caption{Erreurs sur le test (\vTTestA--\vTTestB~s, \vNTest{} images jamais utilisées pour l'ajustement). Colonnes :
+médianes en azimut, en élévation et angulaire, moyenne angulaire avec intervalle de confiance à 95\,\% par bootstrap par
+blocs, et 90\textsuperscript{e} centile.}
+\label{tab:test}
+\end{table}
+
+La correction divise l'erreur moyenne par trois : de \vBrutMoy° à \textbf{\vGPMoyC°} (IC \vGPICa--\vGPICb°). L2CS seul
+se trompe surtout en élévation (médiane \vBrutElMed°), ce qu'un simple biais constant corrige en partie ; l'azimut, qui
+varie beaucoup, demande une loi dépendant de la direction (figure~\ref{fig:avantapres}). À calibration identique, le GP
+gagne \vGain° (IC \vGainICa--\vGainICb°) sur la version précédente du modèle, sans iris ni pose de tête
+(\vAncienMoy°).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{avant_apres_azimut.png}
+\caption{Azimut pendant le test : Smart Eye (noir) et caméra RGB avec chaque correction. Le processus gaussien (en bas)
+suit la référence, y compris vers $-50^\circ$ (rétroviseur droit) où L2CS seul plafonne.}
+\label{fig:avantapres}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{avant_apres_elevation.png}
+\caption{Élévation pendant le test. L2CS seul est décalé d'une dizaine de degrés ; la correction le recale.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{biais_predit_test.png}
+\caption{Biais prédit par le GP contre biais mesuré, sur le test. La loi apprise prédit bien le biais d'images qu'elle
+n'a pas vues.}
+\end{figure}
+
+\subsection{Validation croisée par blocs}
+Sur tout l'enregistrement, la validation croisée par blocs donne \textbf{\vCVMoy°} en moyenne et \vCVMed° en médiane
+(\vCVBrutMoy° sans correction), avec des médianes de \vCVAzMed° en azimut et \vCVElMed° en élévation. Elle confirme le
+test temporel avec beaucoup plus d'images évaluées.
+
+\subsection{Ablation}
+Une validation croisée imbriquée (hyperparamètres choisis à l'intérieur de chaque pli) mesure l'apport de chaque
+entrée, en erreur moyenne : \vAblNone° sans pose de tête ni tendance linéaire, \vAblTete° avec la tête seule, \vAblTend°
+avec la tendance seule et \textbf{\vAblDeux°} avec les deux. Les deux ingrédients se complètent.
+
+\subsection{Couverture de la calibration}
+L'erreur dépend de la distance entre une image de test et l'exemple de calibration le plus proche, en regard et en pose
+de tête (tableau~\ref{tab:couv}). Mieux couvrir les zones peu vues gagnerait environ \SIrange{0,3}{0,4}{\degree} :
+c'est utile mais ne suffit pas à passer nettement sous $4^\circ$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{ccc}
+\toprule
+Distance au plus proche exemple appris & Images & Erreur moyenne (°)\\
+\midrule
+\TableauCouverture
+\bottomrule
+\end{tabular}
+\caption{Erreur sur le test selon la couverture de la calibration.}
+\label{tab:couv}
+\end{table}
+
+\aretenir{Sur des images jamais vues, l'erreur moyenne passe de \vBrutMoy° à \vGPMoyC° sur le test et
+\vCVMoy° en validation croisée. L'iris et la pose de tête apportent un gain significatif.}

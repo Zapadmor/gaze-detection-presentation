@@ -1,0 +1,47 @@
+\section{État de l'art}
+\label{sec:etat}
+
+\subsection{Méthodes géométriques et par apparence}
+Les méthodes géométriques reconstruisent un modèle 3D de l'œil à partir de points caractéristiques (centre de l'iris,
+coins de l'œil). Elles demandent une image de l'œil bien résolue, précisément ce qui manque à une caméra bas coût. Les
+méthodes \emph{par apparence} apprennent directement la relation image $\to$ regard avec un réseau de neurones et dominent
+les comparaisons en conditions non contraintes~\cite{mpiifacegaze,review}. Une normalisation de l'image (caméra virtuelle
+qui annule le roulis et fixe la distance) améliore encore les résultats~\cite{normalization}.
+
+\subsection{Modèles et jeux de données de référence}
+\begin{itemize}
+  \item \textbf{L2CS-Net}~\cite{l2cs} : ResNet-50 sur le visage, deux têtes (azimut, élévation) entraînées à la fois en
+  classification sur 90 intervalles de $4^\circ$ et en régression. Code sous licence MIT, poids publics.
+  \item \textbf{Gaze360}~\cite{gaze360} : 238 sujets, intérieur et extérieur ; jeu d'entraînement des poids L2CS que nous utilisons.
+  \item \textbf{ETH-XGaze}~\cite{ethxgaze} : 110 sujets et de très grandes poses de tête.
+  \item \textbf{FAZE}~\cite{faze} : adaptation à une personne avec quelques images de calibration.
+  \item \textbf{IVGaze / GazeDPTR}~\cite{ivgaze} : jeu de données et modèle dédiés au regard \emph{en véhicule}.
+\end{itemize}
+
+\subsection{Quelle précision viser ?}
+La littérature rapporte des erreurs angulaires \emph{moyennes} (tableau~\ref{tab:litt}). Ces chiffres situent notre résultat
+mais ne sont pas directement comparables : jeux de données, sujets et références diffèrent.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{lcY}
+\toprule
+Référence & Erreur moyenne (°) & Conditions\\
+\midrule
+\TableauLitterature
+\bottomrule
+\end{tabularx}
+\caption{Erreurs de référence. Sources : \cite{smarteye,faze,l2cs,ivgaze}.}
+\label{tab:litt}
+\end{table}
+
+\subsection{Vecteur continu ou zones}
+La littérature automobile ramène souvent le regard à des zones (pare-brise, rétroviseurs, tableau de
+bord)~\cite{vora,dmd}. Cheng et al. montrent qu'estimer un vecteur continu puis le projeter sur les zones améliore la
+classification~\cite{ivgaze}. Nous gardons donc un vecteur continu, qui est ce que mesure le Smart Eye, et la zone s'en
+déduit (section~\ref{sec:usage}).
+
+\subsection{Positionnement}
+Aucun jeu public ne fournit de mesure Smart Eye synchronisée avec une caméra RGB bas coût dans l'habitacle de la Zoé.
+Nous ne ré-entraînons pas de réseau : nous partons de L2CS-Net pré-entraîné et nous \textbf{apprenons la correction}
+de son erreur sur cette caméra, ce qui demande peu de données et reste interprétable.

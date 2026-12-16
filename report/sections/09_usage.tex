@@ -1,0 +1,43 @@
+\section{Vers un usage en voiture}
+\label{sec:usage}
+
+\subsection{Pourquoi environ 4° suffit}
+\begin{itemize}
+  \item \textbf{C'est le niveau de l'état de l'art calibré} (tableau~\ref{tab:litt}) : 3,9° pour L2CS-Net et 3,1 à 3,4°
+  pour FAZE, devant un écran, en conditions plus faciles. En voiture, sans calibration, la référence est à 6,7°
+  (IVGaze), et le Smart Eye lui-même annonce environ 5° sans calibration.
+  \item \textbf{L'usage n'a pas besoin de mieux.} On veut savoir \emph{quelle zone} le conducteur regarde (route,
+  rétroviseurs, compteur, écran) et \emph{combien de temps} ses yeux quittent la route. Vues du conducteur, ces zones
+  sont espacées de l'ordre de 15 à 40° ; une erreur moyenne de 4° (90\textsuperscript{e} centile \vGPPnf°) reste, dans la
+  plupart des cas, sous la demi-distance entre deux zones voisines.
+  \item \textbf{La durée filtre les erreurs isolées} : un regard hors route se juge sur plus d'une seconde, pas sur une image.
+\end{itemize}
+
+\subsection{Garde-fous à implémenter}
+Avant de faire tourner le système dans une voiture qui roule, il doit savoir dire « je ne sais pas » plutôt que de se
+tromper sans le savoir. Le tableau~\ref{tab:gardefous} résume les garde-fous, par ordre de priorité.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.2cm}Y}
+\toprule
+Niveau & Garde-fous\\
+\midrule
+Cadre d'usage & Fonction \emph{informative} uniquement, sans action sur la conduite. Hors exigence ISO~26262~\cite{iso26262} ;
+les limites de performance relèvent de la SOTIF (ISO~21448)~\cite{iso21448}. En panne, le système se tait et affiche « indisponible ».\\
+Entrée (par image) & Visage détecté ; yeux ouverts ; pose de tête dans la plage apprise ; image ni sombre ni floue ; pas d'occultation.\\
+Modèle (par image) & Refus quand l'écart-type du GP est trop fort (hors domaine) ; correction bornée : le 10/12, sa médiane
+était \vCorrMed° et son 99\textsuperscript{e} centile \vCorrPnn°, une correction au-delà de \SI{45}{\degree} est refusée ;
+confiance utilisée pour rejeter, pas pour classer.\\
+Temps & Zone décidée avec hystérésis et durée minimale (\SI{200}{ms}) ; saut de regard plus rapide qu'une saccade rejeté ;
+trop d'images inconnues $\Rightarrow$ mode dégradé.\\
+Temps réel & Chien de garde : image de plus de \SI{200}{ms} ou cadence sous 8 images/s $\Rightarrow$ mode dégradé ; horodatage à la capture.\\
+Calibration & Modèle lié à la configuration de la caméra (refus si elle change) ; contrôle de \SI{5}{s} au démarrage
+(regard sur la route) ; détection d'une caméra déplacée ; recalibration à chaque session et conducteur
+(le transfert de la loi du 10/12 vers le 3/12 dégradait l'erreur de \vTransA° à \vTransB°).\\
+Suivi & Journal sans image (RGPD), traitement embarqué ; validation sur un test jamais consulté : plusieurs sujets, lunettes, nuit, voiture qui roule.\\
+\bottomrule
+\end{tabularx}
+\caption{Garde-fous pour un usage réel. Les sorties possibles sont \texttt{OK}, \texttt{inconnu}, \texttt{dégradé} et \texttt{indisponible}.}
+\label{tab:gardefous}
+\end{table}

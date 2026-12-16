@@ -1,0 +1,58 @@
+\section{Correction du biais}
+\label{sec:correction}
+\redac{Yanis \textsc{Remmache}}
+
+\subsection{Modèle d'erreur}
+Pour chaque image $j$ retenue, le biais est l'écart entre la caméra et la référence :
+\begin{equation}
+\e_j=\begin{pmatrix}\hat\theta_j-\theta^{S}(\tau_j+\hat\delta)\\ \hat\varphi_j-\varphi^{S}(\tau_j+\hat\delta)\end{pmatrix}.
+\end{equation}
+Le Smart Eye est pris comme vérité : tout l'écart est attribué à la caméra RGB. Si ce biais était constant, deux
+paramètres suffiraient. Or la figure~\ref{fig:loi} montre qu'il dépend fortement de la direction regardée : il varie de
+plus de \SI{40}{\degree} en azimut selon la zone. On cherche donc une \textbf{loi} $\e=f(\mathbf{x})$, puis on corrige
+$\hat\theta^{\,\text{corr}}=\hat\theta-f_\theta(\mathbf{x})$, et de même en élévation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{loi_biais_azimut.png}
+\caption{Biais en azimut sur les images de calibration. Gauche : biais mesuré (gris) et loi ajustée (bleu) en fonction
+de l'azimut L2CS ; un biais constant (vert) ne peut pas le représenter. Droite : biais mesuré contre biais prédit, sur
+les images d'ajustement.}
+\label{fig:loi}
+\end{figure}
+
+\subsection{Modèles de complexité croissante}
+\begin{enumerate}
+  \item \textbf{Biais constant} : moyenne de $\e$ sur la calibration.
+  \item \textbf{Loi quadratique} : polynôme de degré 2 en $(\hat\theta,\hat\varphi)$ avec termes croisés et pose de tête,
+  par moindres carrés.
+  \item \textbf{Processus gaussien} (GP)~\cite{rasmussen} : un par axe, sur sept entrées centrées réduites,
+  \[\mathbf{x}=(\hat\theta,\ \hat\varphi,\ h,\ v,\ \text{ouverture},\ \psi_{\text{lacet}},\ \psi_{\text{tangage}}).\]
+\end{enumerate}
+
+\subsection{Le processus gaussien retenu}
+Le noyau additionne trois termes :
+\begin{equation}
+k(\mathbf{x},\mathbf{x}')=\underbrace{\sigma_1^2\,(\sigma_0^2+\mathbf{x}^\top\mathbf{x}')}_{\text{tendance linéaire}}
++\underbrace{\sigma_2^2\exp\!\Big(-\frac{\|\mathbf{x}-\mathbf{x}'\|^2}{2\ell^2}\Big)}_{\text{écarts locaux}}
++\underbrace{\sigma_n^2\,\delta_{\mathbf{x}\mathbf{x}'}}_{\text{bruit}} .
+\end{equation}
+La tendance linéaire tient entre les zones vues et au-delà ; le terme RBF capte les écarts locaux ; le bruit
+blanc régularise. Les hyperparamètres sont fixés ($\ell=\vEchelle$, $\sigma_n^2=\vBruit$, sorties normalisées) et non
+optimisés sur les données, pour limiter le sur-apprentissage ; la section~\ref{sec:bv} vérifie que ce réglage est optimal.
+
+Le GP donne aussi un écart-type prédictif, qui mesure la distance aux données apprises et sert à la confiance
+(section~\ref{sec:confiance}).
+
+\paragraph{Équilibrage.} Un regard longtemps fixé produit des centaines d'images presque identiques qui domineraient
+l'ajustement. On garde au plus 25 images par case de $3^\circ\times3^\circ$ de regard de référence.
+
+\subsection{Le piège de la validation}
+Un tirage aléatoire 80/20 \emph{image par image} annonce une erreur médiane de \vFuite° : c'est faux. Deux images
+consécutives, à \SI{33}{ms} d'intervalle, sont presque identiques ; l'une se retrouve en apprentissage, l'autre en test,
+et le modèle « reconnaît » la seconde. Nous utilisons donc deux évaluations indépendantes des données d'ajustement :
+\begin{itemize}
+  \item un \textbf{découpage temporel} : ajustement sur 0--\vTCalib~s, test sur \vTTestA--\vTTestB~s ;
+  \item une \textbf{validation croisée par blocs}~\cite{roberts} : blocs de \SI{10}{s} répartis en 5 plis, \SI{1}{s} retirée
+  de l'apprentissage autour des images évaluées, le tout répété 3 fois.
+\end{itemize}
