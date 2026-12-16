@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  presentation:
+    name: Build Slidev deck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: presentation/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: presentation/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm --dir presentation install --frozen-lockfile
+
+      - name: Speaker notes in sync with script-data.ts
+        run: |
+          pnpm --dir presentation sync-notes
+          git diff --exit-code presentation/slides.md
+
+      - name: Build deck
+        run: pnpm --dir presentation build
+
+      - name: Published PDF deliverables exist
+        run: |
+          test -s report/main.pdf
+          test -s presentation/exports/presentation.pdf
+          test -s presentation/exports/presentation_script.pdf
+
+  data-checks:
+    name: Data and report consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check Python scripts
+        run: python3 -m py_compile scripts/*.py report/figures/*.py
+
+      - name: Results JSON has the expected sections
+        run: |
+          python3 -c "import json, pathlib; d = json.loads(pathlib.Path('data/resultats.json').read_text()); assert {'test','cv','biais_variance','optimum','confiance','temps_reel','litterature'} <= set(d)"
+
+      - name: README, report macros and slides agree with the JSON
+        run: python3 scripts/check_consistency.py
