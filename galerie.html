@@ -4,26 +4,41 @@ nav a{margin-right:14px;color:#4A4F57}h2{border-bottom:3px solid #FFD911;padding
 figure{margin:18px 0}img{max-width:100%;border:1px solid #E2DED3;cursor:zoom-in}figcaption{color:#4A4F57;margin-top:6px}
 img:target,img.big{position:fixed;inset:0;margin:auto;max-height:96vh;z-index:9;background:#fff;cursor:zoom-out}
 </style></head><body><h1>Galerie des figures</h1><nav>
-<a href='#s0'>Données</a>
-<a href='#s1'>Loi du biais</a>
-<a href='#s2'>Résultats avant / après</a>
-<a href='#s3'>Biais et variance</a>
-<a href='#s4'>Confiance</a>
+<a href='#s0'>Principe, brique par brique</a>
+<a href='#s1'>Faisceaux et origine du regard</a>
+<a href='#s2'>Données</a>
+<a href='#s3'>Loi du biais</a>
+<a href='#s4'>Résultats avant / après</a>
+<a href='#s5'>Biais et variance</a>
+<a href='#s6'>Confiance</a>
 </nav>
-<h2 id='s0'>Données</h2>
-<figure><img src='report/figures/camera.jpg' alt='Image de la caméra RGB dans la Zoé (10/12)' onclick="this.classList.toggle('big')"><figcaption><b>1.</b> Image de la caméra RGB dans la Zoé (10/12) — <code>report/figures/camera.jpg</code></figcaption></figure>
-<figure><img src='data/demo.gif' alt='Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test' onclick="this.classList.toggle('big')"><figcaption><b>2.</b> Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test — <code>data/demo.gif</code></figcaption></figure>
-<h2 id='s1'>Loi du biais</h2>
-<figure><img src='report/figures/loi_biais_azimut.png' alt='Loi du biais en azimut (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>3.</b> Loi du biais en azimut (calibration) — <code>report/figures/loi_biais_azimut.png</code></figcaption></figure>
-<figure><img src='report/figures/loi_biais_elevation.png' alt='Loi du biais en élévation (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>4.</b> Loi du biais en élévation (calibration) — <code>report/figures/loi_biais_elevation.png</code></figcaption></figure>
-<figure><img src='report/figures/biais_predit_test.png' alt='Biais prédit contre biais mesuré, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>5.</b> Biais prédit contre biais mesuré, sur le test — <code>report/figures/biais_predit_test.png</code></figcaption></figure>
-<h2 id='s2'>Résultats avant / après</h2>
-<figure><img src='report/figures/avant_apres_azimut.png' alt='Azimut sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>6.</b> Azimut sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_azimut.png</code></figcaption></figure>
-<figure><img src='report/figures/avant_apres_elevation.png' alt='Élévation sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>7.</b> Élévation sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_elevation.png</code></figcaption></figure>
-<h2 id='s3'>Biais et variance</h2>
-<figure><img src='report/figures/bv_complexite.png' alt='Biais et variance selon le modèle (k-fold par blocs)' onclick="this.classList.toggle('big')"><figcaption><b>8.</b> Biais et variance selon le modèle (k-fold par blocs) — <code>report/figures/bv_complexite.png</code></figcaption></figure>
-<figure><img src='report/figures/bv_optimum.png' alt='Optimum : balayage de l'échelle et du bruit du GP' onclick="this.classList.toggle('big')"><figcaption><b>9.</b> Optimum : balayage de l'échelle et du bruit du GP — <code>report/figures/bv_optimum.png</code></figcaption></figure>
-<figure><img src='report/figures/bv_apprentissage.png' alt='Biais et variance selon la quantité de données' onclick="this.classList.toggle('big')"><figcaption><b>10.</b> Biais et variance selon la quantité de données — <code>report/figures/bv_apprentissage.png</code></figcaption></figure>
-<h2 id='s4'>Confiance</h2>
-<figure><img src='report/figures/confiance.png' alt='Erreur selon la confiance, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>11.</b> Erreur selon la confiance, sur le test — <code>report/figures/confiance.png</code></figcaption></figure>
+<p><a href='report/figures/faisceaux_3d.html'>▶ Vue 3D interactive des faisceaux (rotation à la souris, curseur temporel)</a></p>
+<h2 id='s0'>Principe, brique par brique</h2>
+<figure><img src='report/figures/schema_1_reperes.png' alt='Repères : base, caméra, origine du regard' onclick="this.classList.toggle('big')"><figcaption><b>1.</b> Repères : base, caméra, origine du regard — <code>report/figures/schema_1_reperes.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_2_rayon_oeil_camera.png' alt='Rayon œil-caméra : où la position de l'œil change la direction' onclick="this.classList.toggle('big')"><figcaption><b>2.</b> Rayon œil-caméra : où la position de l'œil change la direction — <code>report/figures/schema_2_rayon_oeil_camera.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_3_parallaxe.png' alt='Parallaxe : ce que change l'origine du regard' onclick="this.classList.toggle('big')"><figcaption><b>3.</b> Parallaxe : ce que change l'origine du regard — <code>report/figures/schema_3_parallaxe.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_4_biais_brut.png' alt='Ce que fait L2CS seul (azimut écrasé, élévation décalée)' onclick="this.classList.toggle('big')"><figcaption><b>4.</b> Ce que fait L2CS seul (azimut écrasé, élévation décalée) — <code>report/figures/schema_4_biais_brut.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_5_correction.png' alt='La loi du biais (processus gaussien)' onclick="this.classList.toggle('big')"><figcaption><b>5.</b> La loi du biais (processus gaussien) — <code>report/figures/schema_5_correction.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_6_validation.png' alt='Validation : tirage image par image contre blocs de 10 s' onclick="this.classList.toggle('big')"><figcaption><b>6.</b> Validation : tirage image par image contre blocs de 10 s — <code>report/figures/schema_6_validation.png</code></figcaption></figure>
+<figure><img src='report/figures/schema_7_transfert.png' alt='Transfert de caméra : scénarios a à d' onclick="this.classList.toggle('big')"><figcaption><b>7.</b> Transfert de caméra : scénarios a à d — <code>report/figures/schema_7_transfert.png</code></figcaption></figure>
+<h2 id='s1'>Faisceaux et origine du regard</h2>
+<figure><img src='report/figures/faisceaux_dessus_cote.png' alt='Faisceaux réels, vues de dessus et de côté (test du 10/12)' onclick="this.classList.toggle('big')"><figcaption><b>8.</b> Faisceaux réels, vues de dessus et de côté (test du 10/12) — <code>report/figures/faisceaux_dessus_cote.png</code></figcaption></figure>
+<figure><img src='report/figures/origine_xyz.png' alt='Origine du regard : Smart Eye contre caméra seule (x, y, z)' onclick="this.classList.toggle('big')"><figcaption><b>9.</b> Origine du regard : Smart Eye contre caméra seule (x, y, z) — <code>report/figures/origine_xyz.png</code></figcaption></figure>
+<figure><img src='report/figures/parallaxe.png' alt='Résidu dû à l'origine selon la distance de la cible' onclick="this.classList.toggle('big')"><figcaption><b>10.</b> Résidu dû à l'origine selon la distance de la cible — <code>report/figures/parallaxe.png</code></figcaption></figure>
+<h2 id='s2'>Données</h2>
+<figure><img src='report/figures/camera.jpg' alt='Image de la caméra RGB dans la Zoé (10/12)' onclick="this.classList.toggle('big')"><figcaption><b>11.</b> Image de la caméra RGB dans la Zoé (10/12) — <code>report/figures/camera.jpg</code></figcaption></figure>
+<figure><img src='data/demo.gif' alt='Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test' onclick="this.classList.toggle('big')"><figcaption><b>12.</b> Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test — <code>data/demo.gif</code></figcaption></figure>
+<h2 id='s3'>Loi du biais</h2>
+<figure><img src='report/figures/loi_biais_azimut.png' alt='Loi du biais en azimut (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>13.</b> Loi du biais en azimut (calibration) — <code>report/figures/loi_biais_azimut.png</code></figcaption></figure>
+<figure><img src='report/figures/loi_biais_elevation.png' alt='Loi du biais en élévation (calibration)' onclick="this.classList.toggle('big')"><figcaption><b>14.</b> Loi du biais en élévation (calibration) — <code>report/figures/loi_biais_elevation.png</code></figcaption></figure>
+<figure><img src='report/figures/biais_predit_test.png' alt='Biais prédit contre biais mesuré, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>15.</b> Biais prédit contre biais mesuré, sur le test — <code>report/figures/biais_predit_test.png</code></figcaption></figure>
+<h2 id='s4'>Résultats avant / après</h2>
+<figure><img src='report/figures/avant_apres_azimut.png' alt='Azimut sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>16.</b> Azimut sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_azimut.png</code></figcaption></figure>
+<figure><img src='report/figures/avant_apres_elevation.png' alt='Élévation sur le test, de L2CS seul au processus gaussien' onclick="this.classList.toggle('big')"><figcaption><b>17.</b> Élévation sur le test, de L2CS seul au processus gaussien — <code>report/figures/avant_apres_elevation.png</code></figcaption></figure>
+<h2 id='s5'>Biais et variance</h2>
+<figure><img src='report/figures/bv_complexite.png' alt='Biais et variance selon le modèle (k-fold par blocs)' onclick="this.classList.toggle('big')"><figcaption><b>18.</b> Biais et variance selon le modèle (k-fold par blocs) — <code>report/figures/bv_complexite.png</code></figcaption></figure>
+<figure><img src='report/figures/bv_optimum.png' alt='Optimum : balayage de l'échelle et du bruit du GP' onclick="this.classList.toggle('big')"><figcaption><b>19.</b> Optimum : balayage de l'échelle et du bruit du GP — <code>report/figures/bv_optimum.png</code></figcaption></figure>
+<figure><img src='report/figures/bv_apprentissage.png' alt='Biais et variance selon la quantité de données' onclick="this.classList.toggle('big')"><figcaption><b>20.</b> Biais et variance selon la quantité de données — <code>report/figures/bv_apprentissage.png</code></figcaption></figure>
+<h2 id='s6'>Confiance</h2>
+<figure><img src='report/figures/confiance.png' alt='Erreur selon la confiance, sur le test' onclick="this.classList.toggle('big')"><figcaption><b>21.</b> Erreur selon la confiance, sur le test — <code>report/figures/confiance.png</code></figcaption></figure>
 </body></html>

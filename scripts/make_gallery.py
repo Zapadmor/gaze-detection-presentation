@@ -11,6 +11,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SECTIONS = [
+    ("Principe, brique par brique", [
+        ("report/figures/schema_1_reperes.png", "Repères : base, caméra, origine du regard"),
+        ("report/figures/schema_2_rayon_oeil_camera.png", "Rayon œil-caméra : où la position de l'œil change la direction"),
+        ("report/figures/schema_3_parallaxe.png", "Parallaxe : ce que change l'origine du regard"),
+        ("report/figures/schema_4_biais_brut.png", "Ce que fait L2CS seul (azimut écrasé, élévation décalée)"),
+        ("report/figures/schema_5_correction.png", "La loi du biais (processus gaussien)"),
+        ("report/figures/schema_6_validation.png", "Validation : tirage image par image contre blocs de 10 s"),
+        ("report/figures/schema_7_transfert.png", "Transfert de caméra : scénarios a à d"),
+    ]),
+    ("Faisceaux et origine du regard", [
+        ("report/figures/faisceaux_dessus_cote.png", "Faisceaux réels, vues de dessus et de côté (test du 10/12)"),
+        ("report/figures/origine_xyz.png", "Origine du regard : Smart Eye contre caméra seule (x, y, z)"),
+        ("report/figures/parallaxe.png", "Résidu dû à l'origine selon la distance de la cible"),
+    ]),
     ("Données", [
         ("report/figures/camera.jpg", "Image de la caméra RGB dans la Zoé (10/12)"),
         ("data/demo.gif", "Démo : Smart Eye (bleu) contre caméra corrigée (rose), 8 s du test"),
@@ -56,6 +70,11 @@ def main() -> None:
             md += [f"**{n}. {cap}**", "", f"![{cap}]({path})", ""]
             html.append(f"<figure><img src='{path}' alt='{cap}' onclick=\"this.classList.toggle('big')\">"
                         f"<figcaption><b>{n}.</b> {cap} — <code>{path}</code></figcaption></figure>")
+    if (ROOT / "report/figures/faisceaux_3d.html").exists():
+        md.insert(3, "Vue 3D interactive : [report/figures/faisceaux_3d.html](report/figures/faisceaux_3d.html) "
+                     "(à télécharger puis ouvrir dans un navigateur).\n")
+        html.insert(html.index("</nav>") + 1, "<p><a href='report/figures/faisceaux_3d.html'>▶ Vue 3D interactive des "
+                    "faisceaux (rotation à la souris, curseur temporel)</a></p>")
     html.append("</body></html>")
     (ROOT / "GALERIE.md").write_text("\n".join(md))
     (ROOT / "galerie.html").write_text("\n".join(html))

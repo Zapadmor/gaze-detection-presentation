@@ -56,6 +56,14 @@ FIGURES = {  # destination : chemin relatif dans gaze-detection (formats {gp}, {
     "bv_complexite.png": "{bv}/bv_complexite.png",
     "bv_apprentissage.png": "{bv}/bv_apprentissage.png",
     "bv_optimum.png": "{bv}/bv_optimum.png",
+    # géométrie : origine du regard et faisceaux (src.geometry.origin, src.viz.rays / rays3d / schemas)
+    "origine_xyz.png": "{origin}/origine_xyz.png",
+    "parallaxe.png": "{origin}/parallaxe.png",
+    "faisceaux_dessus_cote.png": "{rays}/faisceaux_dessus_cote.png",
+    "faisceaux_3d.html": "{rays}/faisceaux_3d.html",
+    **{f"{n}.{e}": f"{{schemas}}/{n}.{e}" for e in ("png", "svg") for n in (
+        "schema_1_reperes", "schema_2_rayon_oeil_camera", "schema_3_parallaxe", "schema_4_biais_brut",
+        "schema_5_correction", "schema_6_validation", "schema_7_transfert")},
 }
 
 
@@ -63,15 +71,19 @@ def r(x: float, n: int = 2) -> float:
     return round(float(x), n)
 
 
-def build(src: Path, gp: str, bv: str) -> dict:
+def build(src: Path, gp: str, bv: str, origin: str) -> dict:
     g = json.loads((src / gp / "gp.json").read_text())
     b = json.loads((src / bv / "biais_variance.json").read_text())
     o = json.loads((src / bv / "optimum.json").read_text())
+    og = json.loads((src / origin / "origin.json").read_text())
+    rnd = lambda x: (round(x, 2) if isinstance(x, float) else {k: rnd(v) for k, v in x.items()}  # noqa: E731
+                     if isinstance(x, dict) else x)
     test = {k: {kk: (r(vv) if isinstance(vv, float) else [r(z) for z in vv] if isinstance(vv, list) else vv)
                 for kk, vv in v.items()} for k, v in g["test"]["gaze"].items() if k in ("raw", "const", "law", "gp")}
     strip = lambda d: {k.replace("\n", " "): {kk: r(vv) for kk, vv in v.items()} for k, v in d.items()}  # noqa: E731
     return {
-        "source": {"gp": gp, "biais_variance": bv},
+        "source": {"gp": gp, "biais_variance": bv, "origine": origin},
+        "origine": rnd(og),
         "delai_ms": g["delay_ms"], "n_calib": g["n_calib"], "hyper": g["hyper"],
         "test": test,
         "cv": {k: {kk: r(vv) for kk, vv in v.items()} for k, v in g["validation_croisee"].items()},
@@ -90,20 +102,24 @@ def main() -> None:
     p.add_argument("--src", type=Path, required=True, help="racine du dépôt gaze-detection")
     p.add_argument("--gp", default="outputs/gp_lin_20261210")
     p.add_argument("--bv", default="outputs/bv_20261210")
+    p.add_argument("--origin", default="outputs/origin_20261210")
+    p.add_argument("--rays", default="outputs/rays_20261210")
+    p.add_argument("--schemas", default="outputs/schemas")
     p.add_argument("--bag", default="data/processed/bag_20261210", help="pour l'image caméra et le GIF")
     p.add_argument("--gif", default="outputs/demo_smarteye_rgb.gif")
     p.add_argument("--frame-t", type=float, default=100.0, help="instant (s) de l'image caméra extraite")
     a = p.parse_args()
-    res = build(a.src, a.gp, a.bv)
+    res = build(a.src, a.gp, a.bv, a.origin)
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/resultats.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
     fig, pub = ROOT / "report/figures", ROOT / "presentation/public/media"
     fig.mkdir(parents=True, exist_ok=True)
     pub.mkdir(parents=True, exist_ok=True)
     for dst, s in FIGURES.items():
-        path = a.src / s.format(gp=a.gp, bv=a.bv)
+        path = a.src / s.format(gp=a.gp, bv=a.bv, origin=a.origin, rays=a.rays, schemas=a.schemas)
         shutil.copy2(path, fig / dst)
-        shutil.copy2(path, pub / dst)
+        if not dst.endswith(".html"):  # la vue 3D (5 Mo) n'est pas utilisée par les slides : une seule copie
+            shutil.copy2(path, pub / dst)
     gif = a.src / a.gif
     ff = ["ffmpeg", "-loglevel", "error", "-y"]
     # GIF allégé pour le README (< 5 Mo), vidéo MP4 pour les slides
