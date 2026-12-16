@@ -1,0 +1,423 @@
+{
+  "source": {
+    "gp": "outputs/gp_lin_20261210",
+    "biais_variance": "outputs/bv_20261210"
+  },
+  "delai_ms": -35.0,
+  "n_calib": 2676,
+  "hyper": {
+    "length": 1.0,
+    "noise": 0.3
+  },
+  "test": {
+    "raw": {
+      "n": 1326,
+      "ang_mean": 14.48,
+      "ang_ci95": [
+        11.59,
+        16.94
+      ],
+      "ang_median": 14.16,
+      "ang_p90": 24.02,
+      "az_median": 3.81,
+      "el_median": 12.0,
+      "az_mae": 5.62,
+      "az_ci95": [
+        4.16,
+        6.99
+      ],
+      "el_mae": 12.57,
+      "el_ci95": [
+        10.04,
+        14.91
+      ]
+    },
+    "const": {
+      "n": 1326,
+      "ang_mean": 8.3,
+      "ang_ci95": [
+        7.6,
+        9.13
+      ],
+      "ang_median": 7.83,
+      "ang_p90": 14.39,
+      "az_median": 4.12,
+      "el_median": 5.42,
+      "az_mae": 5.36,
+      "az_ci95": [
+        4.33,
+        6.5
+      ],
+      "el_mae": 5.38,
+      "el_ci95": [
+        4.72,
+        6.0
+      ]
+    },
+    "law": {
+      "n": 1326,
+      "ang_mean": 6.97,
+      "ang_ci95": [
+        6.38,
+        7.55
+      ],
+      "ang_median": 6.18,
+      "ang_p90": 12.29,
+      "az_median": 4.52,
+      "el_median": 3.44,
+      "az_mae": 5.41,
+      "az_ci95": [
+        4.83,
+        6.03
+      ],
+      "el_mae": 3.7,
+      "el_ci95": [
+        3.24,
+        4.14
+      ]
+    },
+    "gp": {
+      "n": 1326,
+      "ang_mean": 4.89,
+      "ang_ci95": [
+        4.13,
+        5.84
+      ],
+      "ang_median": 4.29,
+      "ang_p90": 9.3,
+      "az_median": 2.73,
+      "el_median": 2.4,
+      "az_mae": 3.23,
+      "az_ci95": [
+        2.67,
+        3.85
+      ],
+      "el_mae": 3.22,
+      "el_ci95": [
+        2.44,
+        4.19
+      ]
+    }
+  },
+  "cv": {
+    "angulaire": {
+      "moyenne": 4.15,
+      "mediane": 3.19
+    },
+    "azimut": {
+      "moyenne": 2.98,
+      "mediane": 1.93
+    },
+    "elevation": {
+      "moyenne": 2.39,
+      "mediane": 1.76
+    },
+    "angulaire_brut": {
+      "moyenne": 15.64,
+      "mediane": 15.11
+    },
+    "azimut_brut": {
+      "moyenne": 6.48,
+      "mediane": 5.15
+    },
+    "elevation_brut": {
+      "moyenne": 13.3,
+      "mediane": 12.97
+    }
+  },
+  "biais_variance": {
+    "k": 5,
+    "repetitions": 5,
+    "complexite": {
+      "az": {
+        "biais constant": {
+          "entrainement": 52.34,
+          "cv": 61.0,
+          "biais2": 60.83,
+          "variance": 0.17
+        },
+        "linéaire": {
+          "entrainement": 15.24,
+          "cv": 30.91,
+          "biais2": 29.96,
+          "variance": 0.95
+        },
+        "quadratique": {
+          "entrainement": 7.67,
+          "cv": 74.69,
+          "biais2": 38.38,
+          "variance": 36.31
+        },
+        "GP échelle 3": {
+          "entrainement": 4.55,
+          "cv": 24.87,
+          "biais2": 23.55,
+          "variance": 1.32
+        },
+        "GP échelle 1 (retenu)": {
+          "entrainement": 1.59,
+          "cv": 21.25,
+          "biais2": 20.01,
+          "variance": 1.24
+        },
+        "GP échelle 0,3": {
+          "entrainement": 0.8,
+          "cv": 25.78,
+          "biais2": 24.82,
+          "variance": 0.96
+        }
+      },
+      "el": {
+        "biais constant": {
+          "entrainement": 34.07,
+          "cv": 42.06,
+          "biais2": 41.93,
+          "variance": 0.14
+        },
+        "linéaire": {
+          "entrainement": 8.17,
+          "cv": 14.94,
+          "biais2": 14.52,
+          "variance": 0.42
+        },
+        "quadratique": {
+          "entrainement": 4.63,
+          "cv": 68.91,
+          "biais2": 42.45,
+          "variance": 26.46
+        },
+        "GP échelle 3": {
+          "entrainement": 3.16,
+          "cv": 14.63,
+          "biais2": 13.75,
+          "variance": 0.88
+        },
+        "GP échelle 1 (retenu)": {
+          "entrainement": 0.88,
+          "cv": 10.52,
+          "biais2": 9.8,
+          "variance": 0.72
+        },
+        "GP échelle 0,3": {
+          "entrainement": 0.4,
+          "cv": 12.24,
+          "biais2": 11.75,
+          "variance": 0.49
+        }
+      }
+    },
+    "apprentissage": {
+      "az": {
+        "25 %": {
+          "entrainement": 1.4,
+          "cv": 32.7,
+          "biais2": 23.96,
+          "variance": 8.75
+        },
+        "50 %": {
+          "entrainement": 1.27,
+          "cv": 26.87,
+          "biais2": 21.94,
+          "variance": 4.93
+        },
+        "75 %": {
+          "entrainement": 1.53,
+          "cv": 22.45,
+          "biais2": 19.85,
+          "variance": 2.61
+        },
+        "100 %": {
+          "entrainement": 1.59,
+          "cv": 21.25,
+          "biais2": 20.01,
+          "variance": 1.24
+        }
+      },
+      "el": {
+        "25 %": {
+          "entrainement": 0.64,
+          "cv": 17.34,
+          "biais2": 12.76,
+          "variance": 4.58
+        },
+        "50 %": {
+          "entrainement": 0.67,
+          "cv": 13.1,
+          "biais2": 11.28,
+          "variance": 1.82
+        },
+        "75 %": {
+          "entrainement": 0.8,
+          "cv": 13.01,
+          "biais2": 11.65,
+          "variance": 1.36
+        },
+        "100 %": {
+          "entrainement": 0.88,
+          "cv": 10.52,
+          "biais2": 9.8,
+          "variance": 0.72
+        }
+      }
+    }
+  },
+  "optimum": {
+    "az": {
+      "echelle": {
+        "optimum": 1.0,
+        "cv": 21.25,
+        "un_ecart_type": 1.5
+      },
+      "bruit": {
+        "optimum": 0.6,
+        "cv": 21.1,
+        "un_ecart_type": 1.0
+      }
+    },
+    "el": {
+      "echelle": {
+        "optimum": 1.0,
+        "cv": 10.52,
+        "un_ecart_type": 1.5
+      },
+      "bruit": {
+        "optimum": 0.6,
+        "cv": 10.52,
+        "un_ecart_type": 2.0
+      }
+    }
+  },
+  "session": {
+    "date": "2026-12-10",
+    "duree_s": 210,
+    "sujets": 1,
+    "vehicule": "Renault Zoé (à l'arrêt)",
+    "t_calib_s": 163,
+    "t_test_s": [
+      165,
+      210
+    ],
+    "images_s": 30,
+    "resolution": [
+      800,
+      600
+    ]
+  },
+  "ablation_cv_moyenne": {
+    "sans_tete_ni_tendance": 5.2,
+    "tete_seule": 5.0,
+    "tendance_seule": 4.9,
+    "tete_et_tendance": 4.3
+  },
+  "courbe_apprentissage_cv_mediane": {
+    "25": 4.53,
+    "50": 3.94,
+    "75": 3.49,
+    "100": 3.15
+  },
+  "fuite_80_20_mediane": 2.7,
+  "confiance": {
+    "auc_inexploitable_hors_bloc": 0.98,
+    "auc_inexploitable_heuristique": 0.76,
+    "auc_erreurs_fines_test": 0.42
+  },
+  "temps_reel": {
+    "fps_demo": 9.8,
+    "correction_ms": 5.2,
+    "l2cs_ms": 85
+  },
+  "ancien_modele_meme_calib": {
+    "moyenne": 5.75,
+    "gain": -0.86,
+    "gain_ic95": [
+      -1.53,
+      -0.19
+    ]
+  },
+  "transfert_03_12": {
+    "avant": 19.7,
+    "apres_loi_10_12": 25.9
+  },
+  "couverture_erreur_test": [
+    {
+      "distance": "≤ 1°",
+      "n": 211,
+      "moyenne": 4.18
+    },
+    {
+      "distance": "1-2°",
+      "n": 391,
+      "moyenne": 4.49
+    },
+    {
+      "distance": "2-4°",
+      "n": 454,
+      "moyenne": 4.79
+    },
+    {
+      "distance": "4-8°",
+      "n": 265,
+      "moyenne": 6.21
+    }
+  ],
+  "correction_appliquee": {
+    "mediane": 15.6,
+    "p99": 42.1
+  },
+  "camera": {
+    "K": [
+      [
+        1059.08843,
+        0,
+        389.3028
+      ],
+      [
+        0,
+        1061.2488,
+        283.2818
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "xyz_base": [
+      2.00176,
+      0.332342,
+      0.85576
+    ],
+    "rpy_base": [
+      0.01892453,
+      0.1513444,
+      0.01860925
+    ]
+  },
+  "litterature": [
+    {
+      "ref": "Smart Eye Pro",
+      "erreur": 0.5,
+      "conditions": "constructeur, conditions idéales (≈ 5° sans calibration)"
+    },
+    {
+      "ref": "FAZE (ICCV 2019)",
+      "erreur": 3.42,
+      "conditions": "MPIIGaze, 3 images de calibration"
+    },
+    {
+      "ref": "L2CS-Net (2022)",
+      "erreur": 3.92,
+      "conditions": "MPIIGaze, écran d'ordinateur"
+    },
+    {
+      "ref": "IVGaze / GazeDPTR (CVPR 2024)",
+      "erreur": 6.71,
+      "conditions": "en voiture, sans calibration"
+    },
+    {
+      "ref": "L2CS-Net (2022)",
+      "erreur": 10.41,
+      "conditions": "Gaze360, 360°"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Slidev / Node
+node_modules/
+presentation/dist/
+presentation/.slidev/
+presentation/exports/screenshots/
+presentation/exports/qa-metrics.json
+*.local
+.DS_Store
+
+# LaTeX (main.pdf et preview.png restent versionnés)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.brf
+report/preview-tmp*
+
+# Python
+__pycache__/
+
+# Données brutes : jamais publiées (rosbags, vidéos complètes, poids)
+*.mcap
+*.db3
+*.pt
+*.safetensors
